@@ -1,0 +1,45 @@
+# Desktop Cat
+
+A little cat that lives on your Windows desktop. It wanders around the screen, runs, leaps, plays, stretches,
+chases your mouse and naps on the taskbar. It stays on top of your other windows but never takes the keyboard
+focus, and clicks beside the cat go to whatever is underneath.
+
+![The cat's animations](assets/spritesheet.webp)
+
+## Run it
+
+You need Windows 10 or 11 and [Python 3.11 or newer](https://www.python.org/downloads/).
+
+```
+python -m pip install -r requirements.txt
+pythonw desktop_cat.pyw
+```
+
+After the first time you can also just double-click `desktop_cat.pyw`. To have the cat there every time you sign
+in, press Win+R, open `shell:startup`, and put a shortcut to `desktop_cat.pyw` in that folder.
+
+## Living with it
+
+| Do this | The cat |
+| --- | --- |
+| Click it | enjoys the petting, swats back, or jumps in fright |
+| Click it while it sleeps | wakes up and stretches |
+| Whizz the mouse past it while it sits | may chase the cursor and pounce |
+| Right-click it | offers **Sleep on the taskbar** (until you click it) and **Exit** |
+
+After a chase it leaves the mouse alone for a while, and it stops beside the cursor, not on top of it.
+It lives on your main monitor only.
+
+## How it works
+
+| File | Job |
+| --- | --- |
+| `cat.py` | What the cat does and how it moves. Knows nothing about Windows, so it can be tested at high speed. |
+| `overlay.py` | A see-through, always-on-top picture on the desktop. Knows nothing about cats. |
+| `desktop_cat.pyw` | Draws the one on the other. |
+| `tools/extract_frames.py` | Cuts `assets/spritesheet.webp` into the aligned frames in `assets/cat.png`. |
+
+To change the cat's habits, edit the chances in `_next_activity` in `cat.py`. To use another sprite sheet with the
+same rows, replace `assets/spritesheet.webp` and run `python tools/extract_frames.py`.
+
+Run the tests with `python -m unittest discover tests`.
