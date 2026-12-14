@@ -43,3 +43,7 @@ To change the cat's habits, edit the chances in `_next_activity` in `cat.py`. To
 same rows, replace `assets/spritesheet.webp` and run `python tools/extract_frames.py`.
 
 Run the tests with `python -m unittest discover tests`.
+
+## License
+
+[MIT](LICENSE)
