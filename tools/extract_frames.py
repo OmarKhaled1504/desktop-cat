@@ -1,4 +1,4 @@
-"""Cut the cats out of assets/spritesheet.webp into the aligned grid assets/cat.png.
+"""Cut the cats out of assets/spritesheet.webp into the aligned grid assets/cat.png, plus the icon assets/cat.ico.
 
 The cats are unevenly spaced on the sheet, so each one is found by its outline and then
 shifted until it overlaps the pose before it; a plain grid crop would make the cat jitter.
@@ -105,7 +105,8 @@ def main():
         for c, cell in enumerate(row):
             atlas.paste(cell, (c * CELL_W, r * CELL_H))
     atlas.save(ASSETS / "cat.png", optimize=True)
-    print(f"wrote cat.png {atlas.size}")
+    cells[IDLE][0].crop((100, 4, 216, 120)).save(ASSETS / "cat.ico", sizes=[(s, s) for s in (16, 32, 48, 64)])
+    print(f"wrote cat.png {atlas.size} and cat.ico")
 
 
 if __name__ == "__main__":

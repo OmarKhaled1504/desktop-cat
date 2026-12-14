@@ -11,9 +11,14 @@ focus, and clicks beside the cat go to whatever is underneath.
 You need Windows 10 or 11 and [Python 3.11 or newer](https://www.python.org/downloads/).
 
 ```
+git clone https://github.com/OmarKhaled1504/desktop-cat.git
+cd desktop-cat
 python -m pip install -r requirements.txt
 pythonw desktop_cat.pyw
 ```
+
+If nothing appears, check that you are in the `desktop-cat` folder: `pythonw` shows no error when it cannot find
+the file. Running `python desktop_cat.pyw` instead shows what went wrong.
 
 After the first time you can also just double-click `desktop_cat.pyw`. To have the cat there every time you sign
 in, press Win+R, open `shell:startup`, and put a shortcut to `desktop_cat.pyw` in that folder.
