@@ -23,18 +23,14 @@ the file. Running `python desktop_cat.pyw` instead shows what went wrong.
 After the first time you can also just double-click `desktop_cat.pyw`. To have the cat there every time you sign
 in, press Win+R, open `shell:startup`, and put a shortcut to `desktop_cat.pyw` in that folder.
 
-## Make a portable .exe
+## Download
 
-To get one `DesktopCat.exe` that runs on any Windows 10 or 11 PC without Python, run this once in the
-`desktop-cat` folder (it needs Python itself):
+Get `DesktopCat.exe` from the [latest release](https://github.com/OmarKhaled1504/desktop-cat/releases/latest),
+put it anywhere and double-click it. It needs no Python and no installer.
 
-```
-powershell -ExecutionPolicy Bypass -File build.ps1
-```
-
-The file appears in `dist\DesktopCat.exe`. Copy it anywhere and double-click it. It is not signed, so Windows
-SmartScreen may warn about it (**More info**, then **Run anyway**), and PCs with Smart App Control turned on
-refuse to run it at all.
+To build it yourself, run `powershell -ExecutionPolicy Bypass -File build.ps1` in the `desktop-cat` folder (it
+needs Python). The file appears in `dist\DesktopCat.exe`. That copy is unsigned, so Windows may warn about it or,
+with Smart App Control on, refuse to run it.
 
 ## Living with it
 
@@ -61,6 +57,27 @@ To change the cat's habits, edit the chances in `_next_activity` in `cat.py`. To
 same rows, replace `assets/spritesheet.webp` and run `python tools/extract_frames.py`.
 
 Run the tests with `python -m unittest discover tests`.
+
+## Releasing
+
+Push a tag such as `v1.0.0`. The [Release workflow](.github/workflows/release.yml) builds the exe on GitHub, sends it
+to SignPath for signing, waits up to an hour for the request to be approved there, and publishes the signed exe as
+a release.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org).
+
+- Committers and reviewers: [Omar Khaled](https://github.com/OmarKhaled1504)
+- Approvers: [Omar Khaled](https://github.com/OmarKhaled1504)
+
+Only the exe built by the Release workflow from this repository's source is signed.
+
+### Privacy
+
+This program will not transfer any information to other networked systems unless specifically requested by the
+user or the person installing or operating it.
 
 ## License
 
