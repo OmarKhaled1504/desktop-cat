@@ -23,6 +23,19 @@ the file. Running `python desktop_cat.pyw` instead shows what went wrong.
 After the first time you can also just double-click `desktop_cat.pyw`. To have the cat there every time you sign
 in, press Win+R, open `shell:startup`, and put a shortcut to `desktop_cat.pyw` in that folder.
 
+## Make a portable .exe
+
+To get one `DesktopCat.exe` that runs on any Windows 10 or 11 PC without Python, run this once in the
+`desktop-cat` folder (it needs Python itself):
+
+```
+powershell -ExecutionPolicy Bypass -File build.ps1
+```
+
+The file appears in `dist\DesktopCat.exe`. Copy it anywhere and double-click it. It is not signed, so Windows
+SmartScreen may warn about it (**More info**, then **Run anyway**), and PCs with Smart App Control turned on
+refuse to run it at all.
+
 ## Living with it
 
 | Do this | The cat |
